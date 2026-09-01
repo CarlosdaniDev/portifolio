@@ -1,13 +1,21 @@
-// 1. Typewriter
-const words = ["Carlos Daniel", "Front-End Developer", "ADS Student", "JavaScript Developer"];
-const typing = document.getElementById("typing");
+// NOTA IMPORTANTE: as variáveis abaixo são nomeadas "typingEl"/"cursorGlow" em
+// vez de "typing"/"cursor" de propósito. O Safari trata `const nome = ...`
+// como erro fatal ("Can't create duplicate variable that shadows a global
+// property") quando existe um elemento HTML com id="nome" idêntico ao nome
+// da variável — é um bug antigo e documentado do WebKit (webkit bug 159270),
+// ainda presente em versões atuais. Sem esse cuidado, o script inteiro
+// falha silenciosamente em qualquer visitante usando Safari (Mac ou iPhone).
 
-if (typing) {
+// 1. Typewriter
+const words = ["Carlos Daniel", "Dev em transição de carreira", "Full-stack autodidata"];
+const typingEl = document.getElementById("typing");
+
+if (typingEl) {
     let word = 0, letter = 0, deleting = false;
 
     (function type() {
         const current = words[word];
-        typing.textContent = deleting ? current.substring(0, letter--) : current.substring(0, letter++);
+        typingEl.textContent = deleting ? current.substring(0, letter--) : current.substring(0, letter++);
 
         let speed = deleting ? 45 : 90;
 
@@ -26,18 +34,18 @@ if (typing) {
 }
 
 // 2. Cursor de brilho no fundo (throttle via requestAnimationFrame)
-const cursor = document.getElementById("cursor");
+const cursorGlow = document.getElementById("cursor");
 let cursorTicking = false;
 let lastX = 0, lastY = 0;
 
-if (cursor) {
+if (cursorGlow) {
     document.addEventListener("mousemove", (e) => {
         lastX = e.clientX;
         lastY = e.clientY;
 
         if (!cursorTicking) {
             requestAnimationFrame(() => {
-                cursor.style.transform = `translate(${lastX}px, ${lastY}px) translate(-50%, -50%)`;
+                cursorGlow.style.transform = `translate(${lastX}px, ${lastY}px) translate(-50%, -50%)`;
                 cursorTicking = false;
             });
             cursorTicking = true;
@@ -112,21 +120,25 @@ function animateCounter(el) {
     }, 30);
 }
 
-const statObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            animateCounter(entry.target);
-            statObserver.unobserve(entry.target);
-        }
+// Guarda de suporte: navegadores muito antigos sem IntersectionObserver
+// simplesmente mantêm o número real (já presente no HTML) em vez de animar.
+if ("IntersectionObserver" in window) {
+    const statObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                statObserver.unobserve(entry.target);
+            }
+        });
     });
-});
 
-document.querySelectorAll(".stats strong[data-target]").forEach((el) => statObserver.observe(el));
+    document.querySelectorAll(".stats strong[data-target]").forEach((el) => statObserver.observe(el));
+}
 
 // 5. Scroll reveal das seções (usa a classe .reveal/.show definida no CSS)
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (!prefersReducedMotion) {
+if (!prefersReducedMotion && "IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
@@ -138,7 +150,8 @@ if (!prefersReducedMotion) {
 
     document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 } else {
-    // Sem preferência por menos animação: mostra tudo direto
+    // Prefers-reduced-motion ativo, ou navegador sem IntersectionObserver:
+    // mostra tudo direto, sem animação de revelar.
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("show"));
 }
 
@@ -181,3 +194,6 @@ const yearEl = document.getElementById("year");
 if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
 }
+
+
+

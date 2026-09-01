@@ -318,20 +318,52 @@ section#contato > p {
     font-size: 1.05rem;
 }
 
-/* Scroll reveal — funcional (a versão anterior definia as classes no JS
-   mas nunca as estilizava aqui, então nada acontecia visualmente) */
-.reveal {
+/* Scroll reveal — progressive enhancement.
+   IMPORTANTE: .reveal só começa invisível quando <html> tem a classe
+   "js-ready" (adicionada por um script inline no <head>, antes do body
+   renderizar). Se o JavaScript falhar por qualquer motivo, essa classe
+   nunca é adicionada e todo o conteúdo permanece visível — antes, sem
+   esse gate, a página inteira abaixo do hero ficava em branco sem JS.
+
+   A regra .show usa o mesmo prefixo "html.js-ready" só pra ter
+   especificidade IGUAL OU MAIOR que a regra acima — sem isso, o seletor
+   "html.js-ready .reveal" (mais específico por causa do "html") sempre
+   venceria e a opacidade nunca voltaria a 1, mesmo com a classe "show"
+   aplicada pelo JS. (Bug real, encontrado testando em Chromium de verdade.) */
+html.js-ready .reveal {
     opacity: 0;
     transform: translateY(35px);
     transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.reveal.show {
+html.js-ready .reveal.show {
     opacity: 1;
     transform: translateY(0);
 }
 
 /* STACK */
+.stack-group-label {
+    color: var(--text-dim);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.stack-group-label-secondary {
+    margin-top: 36px;
+    color: var(--muted);
+}
+
+.grid-secondary {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 220px));
+}
+
+.grid-secondary div {
+    opacity: 0.8;
+}
+
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -403,9 +435,48 @@ section#contato > p {
 
 .card h3,
 .card p,
-.card-links {
+.card-links,
+.card-tag {
     position: relative;
     z-index: 1;
+}
+
+/* Selo de status do projeto: deixa claro pra quem visita o que é produto
+   real, prospecção comercial em andamento, projeto ainda em construção,
+   ou peça técnica de prática — recrutador não precisa adivinhar. */
+.card-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.card-tag-live {
+    background: rgba(0, 255, 136, 0.1);
+    color: #4ade80;
+    border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.card-tag-prospect {
+    background: rgba(79, 142, 247, 0.12);
+    color: var(--accent);
+    border: 1px solid rgba(79, 142, 247, 0.3);
+}
+
+.card-tag-progress {
+    background: rgba(255, 186, 8, 0.1);
+    color: #facc15;
+    border: 1px solid rgba(250, 204, 21, 0.3);
+}
+
+.card-tag-practice {
+    background: var(--glass);
+    color: var(--muted);
+    border: 1px solid var(--border);
 }
 
 .card h3 {
@@ -509,6 +580,12 @@ footer div a:hover {
 }
 
 /* RESPONSIVO */
+@media (max-width: 1100px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 900px) {
     nav {
         flex-direction: column;
