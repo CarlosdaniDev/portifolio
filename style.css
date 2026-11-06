@@ -86,7 +86,9 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 18px 8%;
+    /* Mesma largura útil do conteúdo (min(1200px, 92%)): o logo fica
+       alinhado com o texto do hero e das seções */
+    padding: 18px max(4%, calc((100% - 1200px) / 2));
     transition: background 0.3s, box-shadow 0.3s;
 }
 
@@ -185,6 +187,76 @@ nav ul a.active::after {
 /* HERO */
 .hero {
     min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    /* "clip" em vez de "hidden": corta o canvas sem virar container de
+       scroll, então o nav sticky continua funcionando */
+    overflow: clip;
+}
+
+/* Fundo 3D (three.js) */
+#hero-3d {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Degradê que funde o relevo com o fundo e garante contraste no texto */
+.hero-fade {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(to top, var(--bg) 0%, transparent 22%),
+        linear-gradient(to right, rgba(5, 5, 7, 0.85) 0%, rgba(5, 5, 7, 0.6) 35%, transparent 60%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Indicador de rolagem no rodapé do hero */
+.scroll-cue {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 28px;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.scroll-cue:hover {
+    color: var(--accent);
+}
+
+.scroll-cue-line {
+    width: 1px;
+    height: 44px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: cue 2.2s ease-in-out infinite;
+    transform-origin: top;
+}
+
+@keyframes cue {
+    0% { transform: scaleY(0); opacity: 1; }
+    60% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
 }
 
 .hero-content {
@@ -194,7 +266,9 @@ nav ul a.active::after {
     grid-template-columns: 1.2fr .8fr;
     gap: 60px;
     align-items: center;
-    padding: 80px 0;
+    align-content: center;
+    flex: 1;
+    padding: 64px 0 40px;
 }
 
 .badge {
@@ -211,10 +285,18 @@ nav ul a.active::after {
 }
 
 .hero h1 {
-    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    font-size: clamp(2.3rem, 5vw, 4.2rem);
     line-height: 1.1;
     margin-bottom: 20px;
     font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* Frase digitada: sempre uma linha só, então o título tem altura fixa */
+.typing-line {
+    display: block;
+    white-space: nowrap;
+    min-height: 1.1em;
 }
 
 .hero-text > p:not(.badge) {
@@ -237,14 +319,31 @@ nav ul a.active::after {
     align-items: center;
 }
 
+/* Moldura da foto: um halo escuro por trás "abre espaço" no relevo 3D,
+   pra malha não atravessar a foto */
+.photo-frame {
+    position: relative;
+    border-radius: 50%;
+}
+
+.photo-frame::before {
+    content: "";
+    position: absolute;
+    inset: -70px;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side, var(--bg) 55%, rgba(5, 5, 7, 0.6) 75%, transparent 100%);
+    z-index: -1;
+    pointer-events: none;
+}
+
 .hero-image img {
     width: 320px;
     height: 320px;
     object-fit: cover;
     border-radius: 50%;
     border: 3px solid var(--accent);
-    padding: 10px;
-    background: linear-gradient(45deg, var(--border), transparent);
+    padding: 8px;
+    background: var(--bg-alt);
     box-shadow: var(--shadow);
     animation: pulse 4s infinite;
 }
@@ -272,31 +371,36 @@ nav ul a.active::after {
     animation: blink 1.5s infinite;
 }
 
+/* Números sem caixa: só valor + legenda, separados por um fio */
 .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-top: 45px;
+    display: flex;
+    gap: 0;
+    margin-top: 44px;
 }
 
 .stats div {
-    background: var(--glass);
-    padding: 18px;
-    border-radius: var(--radius);
-    text-align: center;
-    border: 1px solid var(--border);
+    padding: 2px 32px;
+    border-left: 1px solid var(--border);
+}
+
+.stats div:first-child {
+    padding-left: 0;
+    border-left: 0;
 }
 
 .stats strong {
     display: block;
-    font-size: 1.7rem;
-    color: var(--accent);
+    font-size: 2.2rem;
+    line-height: 1.1;
+    color: var(--text);
     font-weight: 800;
+    font-variant-numeric: tabular-nums;
 }
 
 .stats span {
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     color: var(--muted);
+    font-weight: 500;
 }
 
 /* SEÇÕES GERAIS */
@@ -590,7 +694,7 @@ footer div a:hover {
     nav {
         flex-direction: column;
         gap: 18px;
-        padding: 16px 6%;
+        padding: 16px 4%;
     }
     nav ul {
         flex-wrap: wrap;
@@ -615,7 +719,13 @@ footer div a:hover {
         justify-content: center;
     }
     .stats {
-        grid-template-columns: repeat(2, 1fr);
+        justify-content: center;
+    }
+    .stats div {
+        padding: 2px 22px;
+    }
+    .photo-frame::before {
+        inset: -50px;
     }
     .cards-grid {
         grid-template-columns: 1fr;
@@ -628,11 +738,22 @@ footer div a:hover {
 }
 
 @media (max-width: 600px) {
-    .stats {
-        grid-template-columns: 1fr;
+    .hero-text .badge {
+        letter-spacing: 1px;
+        font-size: 0.66rem;
+        padding: 7px 14px;
+    }
+    .stats div {
+        padding: 2px 14px;
+    }
+    .stats strong {
+        font-size: 1.8rem;
+    }
+    .stats span {
+        font-size: 0.7rem;
     }
     .hero h1 {
-        font-size: 2.4rem;
+        font-size: clamp(1.9rem, 9vw, 2.4rem);
     }
     section {
         margin: 85px auto;

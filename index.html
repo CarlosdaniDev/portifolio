@@ -40,6 +40,10 @@
     <div class="scroll-progress" id="progress" aria-hidden="true"></div>
 
     <header class="hero">
+        <!-- Fundo 3D (three.js) — desenhado pelo hero3d.js. Se o WebGL não
+             estiver disponível, o script remove o canvas e o hero fica como antes. -->
+        <canvas id="hero-3d" aria-hidden="true"></canvas>
+        <div class="hero-fade" aria-hidden="true"></div>
         <nav>
             <a href="#" class="logo">Carlos<span>.</span></a>
             <ul>
@@ -60,7 +64,10 @@
                 <p class="badge">TRANSIÇÃO DE CARREIRA • FRONT-END • ADS</p>
                 <!-- Fallback "Carlos Daniel" fica visível se o JS não rodar;
                      o script.js reescreve isso com o efeito de digitação. -->
-                <h1>Olá, eu sou <span id="typing">Carlos Daniel</span><span class="cursor-type" aria-hidden="true">|</span></h1>
+                <!-- A frase digitada fica numa linha própria e sem quebra, e o h1
+                     tem altura reservada: assim o layout não "pula" quando a
+                     frase troca de tamanho. -->
+                <h1>Olá, eu sou <span class="typing-line"><span id="typing">Carlos Daniel</span><span class="cursor-type" aria-hidden="true">|</span></span></h1>
                 <p>
                     Estudante de Análise e Desenvolvimento de Sistemas, construindo aplicações
                     full-stack de verdade nas horas livres: JavaScript, React, Node.js, MongoDB.
@@ -72,11 +79,12 @@
                     <a class="btn secondary" href="https://github.com/CarlosdaniDev" target="_blank" rel="noopener">GitHub</a>
                 </div>
 
+                <!-- Números que diferenciam: só conta o que é verdade hoje.
+                     "Em uso real" = Clash City BR + Studio Movere. -->
                 <div class="stats">
-                    <div><strong data-target="6">6</strong><span>Projetos</span></div>
-                    <div><strong data-target="12">12</strong><span>Tecnologias</span></div>
-                    <div><strong data-target="100" data-suffix="%">100%</strong><span>Responsivo</span></div>
-                    <div><strong class="stat-static">ADS</strong><span>Uninter</span></div>
+                    <div><strong data-target="6">6</strong><span>Projetos publicados</span></div>
+                    <div><strong data-target="2">2</strong><span>Em uso real</span></div>
+                    <div><strong data-target="1">1</strong><span>Cliente entregue</span></div>
                 </div>
             </div>
 
@@ -84,13 +92,20 @@
                 <!-- ✏️ Renomeei a referência pra img/carlos-foto.jpg — evite espaços
                      e nomes de export do WhatsApp no nome do arquivo. Coloque sua
                      foto real nesse caminho antes de publicar. -->
-                <img src="img/carlos-foto.jpg" alt="Foto de Carlos Daniel" width="320" height="320">
+                <div class="photo-frame">
+                    <img src="img/carlos-foto.jpg" alt="Foto de Carlos Daniel" width="320" height="320">
+                </div>
                 <div class="status-available">
                     <span class="dot"></span> DISPONÍVEL PARA PROJETOS
                 </div>
             </div>
 
         </section>
+
+        <a class="scroll-cue" href="#sobre" aria-label="Rolar para a seção Sobre">
+            <span>Role</span>
+            <span class="scroll-cue-line" aria-hidden="true"></span>
+        </a>
     </header>
 
     <main>
@@ -263,6 +278,9 @@
     </footer>
 
     <script src="script.js"></script>
+    <!-- three.js (versão fixa) + fundo 3D do hero -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="hero3d.js"></script>
 </body>
 
 </html>

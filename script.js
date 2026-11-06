@@ -7,7 +7,8 @@
 // falha silenciosamente em qualquer visitante usando Safari (Mac ou iPhone).
 
 // 1. Typewriter
-const words = ["Carlos Daniel", "Dev em transição de carreira", "Full-stack autodidata"];
+// Frases curtas o bastante pra caber numa linha (o "‑" é um hífen que não quebra)
+const words = ["Carlos Daniel", "Dev Full‑stack", "Front‑end & React"];
 const typingEl = document.getElementById("typing");
 
 if (typingEl) {
