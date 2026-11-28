@@ -543,6 +543,7 @@ section#sobre p + p {
 .card-links {
     display: flex;
     gap: 20px;
+    flex-wrap: wrap;
 }
 
 .card-links a {
@@ -587,8 +588,276 @@ footer div a:hover {
     100% { box-shadow: 0 0 0 0 rgba(79, 142, 247, 0); }
 }
 
+/* ESTUDO DE CASO (clash-city-br.html) */
+.case-page main {
+    position: relative;
+    z-index: 1;
+}
+
+.case-hero {
+    width: min(1200px, 92%);
+    margin: 72px auto 0;
+}
+
+.case-back {
+    display: block;
+    width: fit-content;
+    margin-bottom: 28px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.case-back:hover {
+    color: var(--accent);
+}
+
+.case-hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+}
+
+.case-lead {
+    color: var(--text-dim);
+    font-size: 1.15rem;
+    max-width: 760px;
+}
+
+.case-facts {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 36px;
+    max-width: 900px;
+}
+
+.case-facts li {
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--glass);
+}
+
+.case-facts strong {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+}
+
+.case-facts span {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+}
+
+.case-page section > p {
+    color: var(--muted);
+    max-width: 760px;
+    font-size: 1.05rem;
+}
+
+.case-page section > p + p {
+    margin-top: 16px;
+}
+
+.case-page section > .buttons {
+    margin-top: 36px;
+}
+
+/* Prints do app: três telas de celular lado a lado */
+.case-shots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.case-shots figure {
+    text-align: center;
+}
+
+.case-shots img {
+    width: 100%;
+    height: auto;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.case-shots figcaption {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.case-list {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+    max-width: 860px;
+}
+
+.case-list li {
+    position: relative;
+    padding-left: 24px;
+    color: var(--muted);
+}
+
+.case-list li::before {
+    content: "◆";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    color: var(--accent);
+    font-size: 0.75rem;
+}
+
+.case-list strong {
+    color: var(--text);
+}
+
+/* Diagrama de arquitetura feito com HTML/CSS (sem imagem) */
+.arch {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 32px;
+}
+
+.arch-node {
+    flex: 1;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--glass);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+}
+
+.arch-node strong {
+    font-size: 0.95rem;
+}
+
+.arch-node span {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.arch-core {
+    border-color: var(--accent);
+    background: rgba(79, 142, 247, 0.08);
+}
+
+.arch-services {
+    flex: 1.2;
+    display: grid;
+    gap: 10px;
+}
+
+.arch-services .arch-node {
+    padding: 12px 16px;
+}
+
+.arch-arrow {
+    position: relative;
+    flex: 0 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.arch-arrow::before {
+    content: "";
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    opacity: 0.6;
+}
+
+.arch-arrow::after {
+    content: "";
+    position: absolute;
+    right: 2px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--accent);
+    border-right: 2px solid var(--accent);
+    transform: rotate(45deg);
+}
+
+.arch-arrow em {
+    position: absolute;
+    top: calc(50% - 26px);
+    font-style: normal;
+    font-size: 0.62rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.case-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.case-cards article {
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--glass);
+}
+
+.case-cards h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.case-cards p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* Link "Estudo de caso" no card do projeto */
+.card-links a.card-link-main {
+    color: var(--text);
+}
+
 /* RESPONSIVO */
 @media (max-width: 900px) {
+    .case-facts,
+    .case-cards {
+        grid-template-columns: 1fr;
+    }
+    .arch {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .arch-arrow {
+        flex-basis: 36px;
+    }
+    .arch-arrow::before {
+        width: 2px;
+        height: 100%;
+    }
+    .arch-arrow::after {
+        right: auto;
+        bottom: 2px;
+        transform: rotate(135deg);
+    }
+    .arch-arrow em {
+        top: auto;
+        left: calc(50% + 12px);
+    }
     nav {
         padding: 14px 4%;
     }
@@ -644,6 +913,17 @@ footer div a:hover {
 }
 
 @media (max-width: 600px) {
+    .case-shots {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 72%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 8px;
+    }
+    .case-shots figure {
+        scroll-snap-align: center;
+    }
     .hero h1 {
         font-size: clamp(1.9rem, 9vw, 2.4rem);
     }

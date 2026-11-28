@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clash City BR | Estudo de caso · Carlos Daniel</title>
+
+    <meta name="description" content="Estudo de caso do Clash City BR: app web full-stack que sincroniza guerras de Clash of Clans pela API da Supercell e gera rankings, perfis e ferramentas de liga para uma comunidade real.">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Clash City BR | Estudo de caso">
+    <meta property="og:description" content="App web full-stack usado todo dia por uma comunidade de clãs: Node.js, Express, Prisma, MongoDB e API da Supercell.">
+    <meta property="og:url" content="https://carlosdanidev.github.io/portifolio/clash-city-br.html">
+    <meta property="og:image" content="https://carlosdanidev.github.io/portifolio/img/carlos-foto.jpg">
+    <meta property="og:locale" content="pt_BR">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add('js-ready');</script>
+</head>
+
+<body class="case-page">
+
+    <div class="scroll-progress" id="progress" aria-hidden="true"></div>
+
+    <nav>
+        <a href="index.html" class="logo">Carlos<span>.</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul id="nav-links">
+            <li><a href="#problema">Problema</a></li>
+            <li><a href="#arquitetura">Arquitetura</a></li>
+            <li><a href="#desafios">Desafios</a></li>
+            <li><a href="index.html#projetos">Outros projetos</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <header class="case-hero">
+            <a class="case-back" href="index.html#projetos">← Voltar ao portfólio</a>
+            <span class="badge">ESTUDO DE CASO</span>
+            <h1>Clash City BR</h1>
+            <p class="case-lead">
+                App web full-stack, instalável como PWA, que acompanha o desempenho em guerra,
+                os rankings e as escalações de liga de uma comunidade real de Clash of Clans.
+                Eu lidero essa comunidade e uso o sistema todos os dias com os membros.
+            </p>
+
+            <ul class="case-facts">
+                <li><strong>Papel</strong><span>Produto, front-end, back-end e deploy</span></li>
+                <li><strong>Status</strong><span>Em produção, uso diário</span></li>
+                <li><strong>Stack</strong><span>Node.js · Express · Prisma · MongoDB · JavaScript · PWA</span></li>
+            </ul>
+
+            <div class="buttons">
+                <a class="btn" href="https://clashcitybr.github.io/" target="_blank" rel="noopener">Abrir o site</a>
+                <a class="btn secondary" href="https://github.com/clashcitybr/clashcitybr.github.io" target="_blank" rel="noopener">Código e README</a>
+            </div>
+        </header>
+
+        <section id="problema" class="reveal">
+            <span class="badge">CONTEXTO</span>
+            <h2>O problema</h2>
+            <p>
+                No Clash of Clans, cada guerra aparece separada dentro do jogo. Pra saber quem
+                realmente participa e rende bem, e montar a escalação da liga mensal (CWL), o líder
+                precisava abrir o jogo e conferir jogador por jogador.
+            </p>
+            <p>
+                O Clash City BR resolve isso sincronizando as guerras automaticamente pela API
+                oficial da Supercell, guardando o histórico e transformando os dados em rankings,
+                perfis e ferramentas de liga que qualquer membro abre no celular.
+            </p>
+        </section>
+
+        <section class="reveal" aria-label="Telas do app">
+            <div class="case-shots">
+                <figure>
+                    <img src="img/clash-city/home.webp" alt="Tela inicial com os clãs da família e o painel do membro" width="600" height="1153" loading="lazy">
+                    <figcaption>Início com o painel do membro</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/clash-city/ranking.webp" alt="Ranking mensal de desempenho em guerra" width="600" height="1150" loading="lazy">
+                    <figcaption>Ranking mensal de guerra</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/clash-city/profile.webp" alt="Perfil de jogador com estatísticas da temporada" width="600" height="1159" loading="lazy">
+                    <figcaption>Perfil com dados da temporada</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="funcionalidades" class="reveal">
+            <span class="badge">O QUE FAZ</span>
+            <h2>Funcionalidades</h2>
+            <ul class="case-list">
+                <li><strong>Sincronização automática:</strong> um agendamento busca as guerras na API da Supercell a cada 15 minutos e grava cada ataque, sem duplicar.</li>
+                <li><strong>Ranking mensal:</strong> ordena primeiro por participação e depois por estrelas e destruição, pra uma guerra de sorte não colocar ninguém no topo.</li>
+                <li><strong>Histórico de temporadas:</strong> cada mês é arquivado, com seletor de temporada e Hall da Fama.</li>
+                <li><strong>Perfis de jogador:</strong> dados ao vivo da Supercell e gráficos de desempenho por temporada (Chart.js).</li>
+                <li><strong>Área da liga (CWL):</strong> painel de admin pra montar as escalações da família e de um clã parceiro.</li>
+                <li><strong>Avisos:</strong> notificações push no navegador e alertas automáticos no grupo do WhatsApp.</li>
+                <li><strong>App instalável:</strong> PWA e app Android (Trusted Web Activity) em teste fechado na Google Play.</li>
+            </ul>
+        </section>
+
+        <section id="arquitetura" class="reveal">
+            <span class="badge">COMO FUNCIONA</span>
+            <h2>Arquitetura</h2>
+
+            <div class="arch" role="img" aria-label="Membros usam o front-end estático no GitHub Pages, que chama a API REST em Node.js e Express. A API grava no MongoDB via Prisma, busca dados na API da Supercell por um proxy de IP fixo e envia avisos por WhatsApp e push.">
+                <div class="arch-node arch-user">
+                    <strong>Membros</strong>
+                    <span>navegador, PWA ou app Android</span>
+                </div>
+                <div class="arch-arrow" aria-hidden="true"></div>
+                <div class="arch-node">
+                    <strong>Front-end estático</strong>
+                    <span>HTML, CSS, JS · GitHub Pages</span>
+                </div>
+                <div class="arch-arrow" aria-hidden="true"><em>fetch / JSON</em></div>
+                <div class="arch-node arch-core">
+                    <strong>API REST</strong>
+                    <span>Node.js + Express · VM Linux com PM2</span>
+                </div>
+                <div class="arch-arrow" aria-hidden="true"></div>
+                <div class="arch-services">
+                    <div class="arch-node"><strong>MongoDB Atlas</strong><span>via Prisma</span></div>
+                    <div class="arch-node"><strong>API da Supercell</strong><span>proxy com IP fixo</span></div>
+                    <div class="arch-node"><strong>Avisos</strong><span>WhatsApp (Baileys) e Web Push</span></div>
+                </div>
+            </div>
+
+            <p>
+                O projeto está dividido em quatro repositórios: a página inicial, o app principal
+                (rankings, perfis, histórico), a área da liga e a API. Rotas de escrita passam por
+                um middleware do Express que confere uma chave secreta guardada em variável de ambiente.
+            </p>
+        </section>
+
+        <section id="desafios" class="reveal">
+            <span class="badge">BASTIDORES</span>
+            <h2>Desafios técnicos</h2>
+
+            <div class="case-cards">
+                <article>
+                    <h3>Erro 403 que não era de autenticação</h3>
+                    <p>A API começou a responder 403 pra alguns clãs. Lendo a resposta com calma, descobri que era um clã com histórico de guerra privado, não um problema de chave. Aprendi a ler o erro antes de mexer no código.</p>
+                </article>
+                <article>
+                    <h3>Chave da API presa a um IP</h3>
+                    <p>A Supercell trava cada chave em um endereço IP, e o IP de casa mudava. Passei as requisições por um proxy com IP fixo pra sincronização não parar.</p>
+                </article>
+                <article>
+                    <h3>Estrelas contadas duas vezes</h3>
+                    <p>Um bug somava as estrelas de guerra em dobro. Corrigi a gravação dos ataques pra não duplicar e ajustei o ranking pra quem saiu do clã não aparecer com zero.</p>
+                </article>
+                <article>
+                    <h3>Do meu PC pra produção</h3>
+                    <p>O back-end rodava no meu computador. Migrei pra uma VM Linux gerenciada com PM2, e o site passou a funcionar 24 horas por dia.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="aprendizados" class="reveal">
+            <span class="badge">RESULTADO</span>
+            <h2>O que aprendi</h2>
+            <p>
+                As melhores funcionalidades vieram de usar o app todo dia com o clã, não de uma lista
+                pronta. Um exemplo: empacotei o site como app Android, mas na prática a maioria dos
+                membros prefere o PWA. Isso me ensinou a checar o que o usuário precisa antes de
+                abrir um novo canal.
+            </p>
+            <p>
+                Uso IA como par de programação pra implementar mais rápido. Eu decido o que construir,
+                tomo as decisões de produto e de UX, testo cada funcionalidade com os membros e cuido
+                do deploy e da manutenção.
+            </p>
+
+            <div class="buttons">
+                <a class="btn" href="https://clashcitybr.github.io/" target="_blank" rel="noopener">Abrir o site</a>
+                <a class="btn secondary" href="index.html#projetos">Ver outros projetos</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© <span id="year">2026</span> Carlos Daniel</p>
+        <div>
+            <a href="https://github.com/CarlosdaniDev" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://linkedin.com/in/carlos-daniel-5b49b11b2" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
