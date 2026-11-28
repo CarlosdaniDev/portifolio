@@ -38,8 +38,8 @@
     <div class="scroll-progress" id="progress" aria-hidden="true"></div>
 
     <header class="hero">
-        <!-- Fundo 3D (three.js) — desenhado pelo hero3d.js. Se o WebGL não
-             estiver disponível, o script remove o canvas e o hero fica como antes. -->
+        <!-- Fundo 3D em WebGL puro, desenhado pelo hero3d.js. Se o WebGL não
+             estiver disponível, o script remove o canvas e o hero fica sem o fundo. -->
         <canvas id="hero-3d" aria-hidden="true"></canvas>
         <div class="hero-fade" aria-hidden="true"></div>
         <nav>
@@ -73,7 +73,10 @@
 
             <div class="hero-image">
                 <div class="photo-frame">
-                    <img src="img/carlos-foto.jpg" alt="Foto de Carlos Daniel" width="320" height="320">
+                    <picture>
+                        <source srcset="img/carlos-foto.webp" type="image/webp">
+                        <img src="img/carlos-foto.jpg" alt="Foto de Carlos Daniel" width="320" height="320">
+                    </picture>
                 </div>
             </div>
 
@@ -189,8 +192,6 @@
     </footer>
 
     <script src="script.js"></script>
-    <!-- three.js (versão fixa) + fundo 3D do hero -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="hero3d.js"></script>
 </body>
 
