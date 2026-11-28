@@ -1,60 +1,25 @@
-// NOTA IMPORTANTE: as variáveis abaixo são nomeadas "typingEl"/"cursorGlow" em
-// vez de "typing"/"cursor" de propósito. O Safari trata `const nome = ...`
-// como erro fatal ("Can't create duplicate variable that shadows a global
-// property") quando existe um elemento HTML com id="nome" idêntico ao nome
-// da variável — é um bug antigo e documentado do WebKit (webkit bug 159270),
-// ainda presente em versões atuais. Sem esse cuidado, o script inteiro
-// falha silenciosamente em qualquer visitante usando Safari (Mac ou iPhone).
+// 1. Menu mobile: abre/fecha a lista de links em telas pequenas
+const navToggle = document.querySelector(".nav-toggle");
+const navList = document.getElementById("nav-links");
 
-// 1. Typewriter
-// Frases curtas o bastante pra caber numa linha (o "‑" é um hífen que não quebra)
-const words = ["Carlos Daniel", "Dev Full‑stack", "Dev Front‑end"];
-const typingEl = document.getElementById("typing");
+if (navToggle && navList) {
+    const setMenu = (open) => {
+        navList.classList.toggle("open", open);
+        navToggle.setAttribute("aria-expanded", String(open));
+        navToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    };
 
-if (typingEl) {
-    let word = 0, letter = 0, deleting = false;
-
-    (function type() {
-        const current = words[word];
-        typingEl.textContent = deleting ? current.substring(0, letter--) : current.substring(0, letter++);
-
-        let speed = deleting ? 45 : 90;
-
-        if (!deleting && letter > current.length) {
-            deleting = true;
-            speed = 1400;
-        }
-        if (deleting && letter < 0) {
-            deleting = false;
-            word = (word + 1) % words.length;
-            speed = 400;
-        }
-
-        setTimeout(type, speed);
-    })();
-}
-
-// 2. Cursor de brilho no fundo (throttle via requestAnimationFrame)
-const cursorGlow = document.getElementById("cursor");
-let cursorTicking = false;
-let lastX = 0, lastY = 0;
-
-if (cursorGlow) {
-    document.addEventListener("mousemove", (e) => {
-        lastX = e.clientX;
-        lastY = e.clientY;
-
-        if (!cursorTicking) {
-            requestAnimationFrame(() => {
-                cursorGlow.style.transform = `translate(${lastX}px, ${lastY}px) translate(-50%, -50%)`;
-                cursorTicking = false;
-            });
-            cursorTicking = true;
+    navToggle.addEventListener("click", () => setMenu(!navList.classList.contains("open")));
+    navList.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && navList.classList.contains("open")) {
+            setMenu(false);
+            navToggle.focus();
         }
     });
 }
 
-// 3. Scroll: barra de progresso + fundo do nav + link ativo
+// 2. Scroll: barra de progresso + fundo do nav + link ativo
 // Tudo consolidado em UM listener com rAF, em vez de três listeners
 // separados rodando a cada pixel de scroll.
 const progressBar = document.getElementById("progress");
@@ -101,7 +66,7 @@ window.addEventListener("scroll", () => {
 
 onScroll(); // estado inicial correto sem esperar o primeiro scroll
 
-// 4. Scroll reveal das seções (usa a classe .reveal/.show definida no CSS)
+// 3. Scroll reveal das seções (usa a classe .reveal/.show definida no CSS)
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (!prefersReducedMotion && "IntersectionObserver" in window) {
@@ -121,7 +86,7 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("show"));
 }
 
-// 5. Tilt 3D nos cards de projeto (só em dispositivos com mouse)
+// 4. Tilt 3D nos cards de projeto (só em dispositivos com mouse)
 if (window.matchMedia("(hover: hover)").matches) {
     document.querySelectorAll(".card").forEach((card) => {
         let tiltTicking = false;
@@ -155,7 +120,7 @@ if (window.matchMedia("(hover: hover)").matches) {
     });
 }
 
-// 6. Ano do rodapé
+// 5. Ano do rodapé
 const yearEl = document.getElementById("year");
 if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
