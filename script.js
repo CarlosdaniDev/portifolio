@@ -8,7 +8,7 @@
 
 // 1. Typewriter
 // Frases curtas o bastante pra caber numa linha (o "‑" é um hífen que não quebra)
-const words = ["Carlos Daniel", "Dev Full‑stack", "Front‑end & React"];
+const words = ["Carlos Daniel", "Dev Full‑stack", "Dev Front‑end"];
 const typingEl = document.getElementById("typing");
 
 if (typingEl) {
@@ -101,42 +101,7 @@ window.addEventListener("scroll", () => {
 
 onScroll(); // estado inicial correto sem esperar o primeiro scroll
 
-// 4. Contadores animados das estatísticas
-function animateCounter(el) {
-    const target = parseInt(el.dataset.target, 10);
-    const suffix = el.dataset.suffix || "";
-    if (Number.isNaN(target)) return;
-
-    let count = 0;
-    const step = Math.max(1, Math.round(target / 40)); // ~40 frames
-
-    const timer = setInterval(() => {
-        count += step;
-        if (count >= target) {
-            el.textContent = target + suffix;
-            clearInterval(timer);
-        } else {
-            el.textContent = count + suffix;
-        }
-    }, 30);
-}
-
-// Guarda de suporte: navegadores muito antigos sem IntersectionObserver
-// simplesmente mantêm o número real (já presente no HTML) em vez de animar.
-if ("IntersectionObserver" in window) {
-    const statObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                animateCounter(entry.target);
-                statObserver.unobserve(entry.target);
-            }
-        });
-    });
-
-    document.querySelectorAll(".stats strong[data-target]").forEach((el) => statObserver.observe(el));
-}
-
-// 5. Scroll reveal das seções (usa a classe .reveal/.show definida no CSS)
+// 4. Scroll reveal das seções (usa a classe .reveal/.show definida no CSS)
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (!prefersReducedMotion && "IntersectionObserver" in window) {
@@ -156,7 +121,7 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("show"));
 }
 
-// 6. Tilt 3D nos cards de projeto (só em dispositivos com mouse)
+// 5. Tilt 3D nos cards de projeto (só em dispositivos com mouse)
 if (window.matchMedia("(hover: hover)").matches) {
     document.querySelectorAll(".card").forEach((card) => {
         let tiltTicking = false;
@@ -190,11 +155,8 @@ if (window.matchMedia("(hover: hover)").matches) {
     });
 }
 
-// 7. Ano do rodapé
+// 6. Ano do rodapé
 const yearEl = document.getElementById("year");
 if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
 }
-
-
-
