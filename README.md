@@ -12,15 +12,18 @@ Personal portfolio of Carlos Daniel, front-end and full-stack developer and Syst
 ## Tech
 
 - Plain HTML, CSS and JavaScript, no framework and no build step
-- [three.js](https://threejs.org/) for the animated 3D terrain in the header
+- Plain WebGL (no library) for the animated 3D terrain in the header
 - Hosted on GitHub Pages
 
 ## Technical notes
 
+- **3D terrain without a library:** the header used three.js (~150 KB gzipped) for a single mesh. It's now ~4 KB of plain WebGL: the grid is uploaded to the GPU once and the wave height is computed in the vertex shader, so CPU use while animating dropped from about 2.4% to 0.3% on desktop (and from ~12% to ~1.5% on a 4x-throttled mobile profile).
+- **Smaller photo:** served as WebP (39 KB instead of 76 KB) with a JPEG fallback.
+
 - **Works without JavaScript:** content is hidden for the reveal animation only after a `js-ready` class is set, so if a script fails the page is still readable.
 - **Respects reduced motion:** with `prefers-reduced-motion` on, the 3D terrain is drawn once and the scroll animations are skipped.
 - **Saves battery:** the WebGL render loop pauses when the header is off screen or the tab is hidden, and uses fewer vertices on small screens.
-- **Graceful fallback:** if WebGL or three.js is unavailable, the canvas is removed and the page looks the same without the background.
+- **Graceful fallback:** if WebGL is unavailable or a shader fails to compile, the canvas is removed and the page looks the same without the background.
 - **Accessible navigation:** visible keyboard focus, and a mobile menu with `aria-expanded` that closes with `Esc`.
 
 ## Running locally
