@@ -60,21 +60,6 @@ a:focus-visible,
     z-index: 999;
 }
 
-/* CURSOR GLOW DE FUNDO */
-.cursor-glow {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(79, 142, 247, 0.07) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
-    transform: translate(-50%, -50%);
-    will-change: transform;
-}
-
 /* NAV */
 nav {
     position: sticky;
@@ -139,6 +124,46 @@ nav ul a.active::after {
     border-radius: 2px;
 }
 
+/* Botão do menu mobile (só aparece em telas pequenas) */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    display: block;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
 /* BOTÕES */
 .btn {
     background: var(--accent);
@@ -165,23 +190,6 @@ nav ul a.active::after {
 .btn.secondary:hover {
     border-color: var(--accent);
     color: var(--accent);
-}
-
-/* TYPEWRITER */
-#typing {
-    color: var(--accent);
-}
-
-.cursor-type {
-    color: var(--accent);
-    font-weight: 300;
-    animation: blink-cursor 0.8s infinite;
-    margin-left: 3px;
-}
-
-@keyframes blink-cursor {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
 }
 
 /* HERO */
@@ -292,11 +300,14 @@ nav ul a.active::after {
     letter-spacing: -0.02em;
 }
 
-/* Frase digitada: sempre uma linha só, então o título tem altura fixa */
-.typing-line {
+/* Cargo logo abaixo do nome, menor e na cor de destaque */
+.hero-role {
     display: block;
-    white-space: nowrap;
-    min-height: 1.1em;
+    margin-top: 12px;
+    font-size: 0.45em;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--accent);
 }
 
 .hero-text > p:not(.badge) {
@@ -579,14 +590,33 @@ footer div a:hover {
 /* RESPONSIVO */
 @media (max-width: 900px) {
     nav {
-        flex-direction: column;
-        gap: 18px;
-        padding: 16px 4%;
+        padding: 14px 4%;
+    }
+    .nav-toggle {
+        display: flex;
     }
     nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 18px;
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 4% 16px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+    }
+    nav ul.open {
+        display: flex;
+    }
+    nav ul a {
+        display: block;
+        padding: 12px 0;
+        font-size: 1rem;
+    }
+    nav ul a.active::after {
+        display: none;
     }
     .hero-content {
         grid-template-columns: 1fr;
@@ -611,19 +641,9 @@ footer div a:hover {
     .cards-grid {
         grid-template-columns: 1fr;
     }
-    /* Cursor glow depende de mousemove; em touch ele nunca se move
-       e ficaria preso no canto, então escondemos */
-    .cursor-glow {
-        display: none;
-    }
 }
 
 @media (max-width: 600px) {
-    .hero-text .badge {
-        letter-spacing: 1px;
-        font-size: 0.66rem;
-        padding: 7px 14px;
-    }
     .hero h1 {
         font-size: clamp(1.9rem, 9vw, 2.4rem);
     }

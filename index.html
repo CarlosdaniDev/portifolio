@@ -17,6 +17,8 @@
     <meta property="og:image" content="https://carlosdanidev.github.io/portifolio/img/carlos-foto.jpg">
     <meta property="og:locale" content="pt_BR">
 
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
@@ -33,7 +35,6 @@
 
 <body>
 
-    <div class="cursor-glow" id="cursor" aria-hidden="true"></div>
     <div class="scroll-progress" id="progress" aria-hidden="true"></div>
 
     <header class="hero">
@@ -43,7 +44,10 @@
         <div class="hero-fade" aria-hidden="true"></div>
         <nav>
             <a href="#" class="logo">Carlos<span>.</span></a>
-            <ul>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul id="nav-links">
                 <li><a href="#sobre">Sobre</a></li>
                 <li><a href="#stack">Stack</a></li>
                 <li><a href="#projetos">Projetos</a></li>
@@ -53,13 +57,7 @@
 
         <section class="hero-content">
             <div class="hero-text">
-                <p class="badge">FRONT-END • FULL-STACK • ADS</p>
-                <!-- Fallback "Carlos Daniel" fica visível se o JS não rodar;
-                     o script.js reescreve isso com o efeito de digitação. -->
-                <!-- A frase digitada fica numa linha própria e sem quebra, e o h1
-                     tem altura reservada: assim o layout não "pula" quando a
-                     frase troca de tamanho. -->
-                <h1>Olá, eu sou <span class="typing-line"><span id="typing">Carlos Daniel</span><span class="cursor-type" aria-hidden="true">|</span></span></h1>
+                <h1>Carlos Daniel <span class="hero-role">Desenvolvedor front-end e full-stack</span></h1>
                 <p>
                     Estudante de Análise e Desenvolvimento de Sistemas. Construo e mantenho
                     aplicações web que pessoas usam todo dia, do front-end em JavaScript ao
