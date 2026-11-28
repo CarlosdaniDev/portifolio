@@ -6,7 +6,7 @@ Personal portfolio of Carlos Daniel, front-end and full-stack developer and Syst
 
 ## Featured projects
 
-- **[Clash City BR](https://github.com/clashcitybr/clashcitybr.github.io):** full-stack web app (PWA) used daily by a Clash of Clans community. Node.js, Express, Prisma, MongoDB and the Supercell API.
+- **[Clash City BR](https://github.com/clashcitybr/clashcitybr.github.io)** ([case study page](https://carlosdanidev.github.io/portifolio/clash-city-br.html)): full-stack web app (PWA) used daily by a Clash of Clans community. Node.js, Express, Prisma, MongoDB and the Supercell API.
 - **[Concentração e Foco](https://github.com/CarlosdaniDev/pomodoro):** installable Pomodoro timer that works offline, with focus stats and automated tests.
 
 ## Tech
