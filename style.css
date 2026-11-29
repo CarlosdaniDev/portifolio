@@ -567,6 +567,16 @@ html.js-ready .reveal.show {
         var(--bg-alt);
 }
 
+.project-gold .project-visual {
+    background:
+        radial-gradient(80% 70% at 50% 100%, rgba(212, 168, 90, 0.28), transparent 70%),
+        var(--bg-alt);
+}
+
+.live.demo {
+    color: #d4a85a;
+}
+
 .project-visual img {
     width: 31%;
     height: auto;
