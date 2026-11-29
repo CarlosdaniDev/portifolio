@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carlos Daniel | Desenvolvedor Front-End & Estudante de ADS</title>
+    <title>Carlos Daniel | Desenvolvedor Full-Stack Júnior</title>
 
     <!-- SEO -->
-    <meta name="description" content="Portfólio de Carlos Daniel, desenvolvedor front-end e full-stack. Projetos em uso real com JavaScript, Node.js, Express, Prisma e MongoDB.">
+    <meta name="description" content="Portfólio de Carlos Daniel, desenvolvedor full-stack júnior. Projetos em uso real com JavaScript, Node.js, Express, Prisma e MongoDB.">
 
     <!-- Open Graph (preview ao compartilhar em WhatsApp/LinkedIn) -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Carlos Daniel | Desenvolvedor Front-End & Estudante de ADS">
+    <meta property="og:title" content="Carlos Daniel | Desenvolvedor Full-Stack Júnior">
     <meta property="og:description" content="Projetos em uso real com JavaScript, Node.js, Express, Prisma e MongoDB.">
     <meta property="og:url" content="https://carlosdanidev.github.io/portifolio/">
     <meta property="og:image" content="https://carlosdanidev.github.io/portifolio/img/carlos-foto.jpg">
@@ -21,15 +21,14 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 
-    <!-- Marca o <html> como "JS ativo" o mais cedo possível, antes de qualquer
-         conteúdo renderizar. O CSS só esconde .reveal quando essa classe existe —
-         assim, se o JS falhar por qualquer motivo, o site inteiro continua visível
-         em vez de ficar em branco abaixo do hero (bug encontrado na versão anterior). -->
+    <!-- Marca o <html> como "JS ativo" antes de qualquer conteúdo renderizar.
+         O CSS só esconde .reveal quando essa classe existe: se o JS falhar,
+         o site continua todo visível. -->
     <script>document.documentElement.classList.add('js-ready');</script>
 </head>
 
@@ -37,150 +36,193 @@
 
     <div class="scroll-progress" id="progress" aria-hidden="true"></div>
 
-    <header class="hero">
-        <!-- Fundo 3D em WebGL puro, desenhado pelo hero3d.js. Se o WebGL não
-             estiver disponível, o script remove o canvas e o hero fica sem o fundo. -->
-        <canvas id="hero-3d" aria-hidden="true"></canvas>
-        <div class="hero-fade" aria-hidden="true"></div>
-        <nav>
-            <a href="#" class="logo">Carlos<span>.</span></a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
-                <span></span><span></span><span></span>
-            </button>
-            <ul id="nav-links">
-                <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#stack">Stack</a></li>
-                <li><a href="#projetos">Projetos</a></li>
-                <li><a href="#contato">Contato</a></li>
-                <li><a href="curriculo-carlos-daniel.pdf" target="_blank" rel="noopener">Currículo</a></li>
-            </ul>
-        </nav>
+    <nav>
+        <a href="#" class="logo"><span class="logo-mark" aria-hidden="true">CD</span>Carlos Daniel</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul id="nav-links">
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#stack">Stack</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <li><a class="nav-cv" href="curriculo-carlos-daniel.pdf" target="_blank" rel="noopener">Currículo</a></li>
+        </ul>
+    </nav>
 
-        <section class="hero-content">
+    <header class="hero">
+        <!-- Fundo 3D em WebGL puro (hero3d.js), bem suave atrás do conteúdo.
+             Sem WebGL, o script remove o canvas e fica só o brilho em CSS. -->
+        <canvas id="hero-3d" aria-hidden="true"></canvas>
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <div class="hero-content">
             <div class="hero-text">
-                <h1>Carlos Daniel <span class="hero-role">Desenvolvedor front-end e full-stack</span></h1>
-                <p>
-                    Estudante de Análise e Desenvolvimento de Sistemas. Construo e mantenho
-                    aplicações web que pessoas usam todo dia, do front-end em JavaScript ao
-                    back-end em Node.js com MongoDB.
+                <span class="pill"><span class="pill-dot" aria-hidden="true"></span>Disponível para vagas júnior remotas</span>
+                <h1>Desenvolvedor <span class="nowrap">full-stack</span><br><span class="hero-accent">com projeto em produção.</span></h1>
+                <p class="hero-lead">
+                    Faço do front-end em JavaScript ao back-end em Node.js e MongoDB, e cuido
+                    do deploy. Estudante de Análise e Desenvolvimento de Sistemas na Uninter.
                 </p>
 
                 <div class="buttons">
-                    <a class="btn" href="#projetos">Ver Projetos</a>
-                    <a class="btn secondary" href="https://github.com/CarlosdaniDev" target="_blank" rel="noopener">GitHub</a>
-                </div>
-
-            </div>
-
-            <div class="hero-image">
-                <div class="photo-frame">
-                    <picture>
-                        <source srcset="img/carlos-foto.webp" type="image/webp">
-                        <img src="img/carlos-foto.jpg" alt="Foto de Carlos Daniel" width="320" height="320">
-                    </picture>
+                    <a class="btn" href="#projetos">Ver projetos</a>
+                    <a class="btn secondary" href="https://github.com/CarlosdaniDev" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="btn secondary" href="https://linkedin.com/in/carlos-daniel-5b49b11b2" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
 
-        </section>
-
-        <a class="scroll-cue" href="#sobre" aria-label="Rolar para a seção Sobre">
-            <span>Role</span>
-            <span class="scroll-cue-line" aria-hidden="true"></span>
-        </a>
+            <!-- Cartão em estilo terminal: só informação verdadeira, apresentada como comandos -->
+            <div class="terminal" role="group" aria-label="Resumo do perfil">
+                <div class="terminal-bar" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                    <span>carlos@portfolio: ~</span>
+                </div>
+                <div class="terminal-body">
+                    <div class="terminal-id">
+                        <picture>
+                            <source srcset="img/carlos-foto.webp" type="image/webp">
+                            <img src="img/carlos-foto.jpg" alt="Foto de Carlos Daniel" width="64" height="64">
+                        </picture>
+                        <div>
+                            <strong>Carlos Daniel</strong>
+                            <span>full-stack · júnior</span>
+                        </div>
+                    </div>
+                    <p class="cmd"><span class="prompt">$</span> cat perfil.txt</p>
+                    <dl>
+                        <dt>local</dt><dd>Itaguara, MG · remoto</dd>
+                        <dt>formação</dt><dd>ADS, Uninter (2026–2028)</dd>
+                        <dt>stack</dt><dd>JS · Node · Express · Prisma · MongoDB</dd>
+                    </dl>
+                    <p class="cmd"><span class="prompt">$</span> pm2 status</p>
+                    <p class="out">clash-backend <span class="ok">● online</span></p>
+                    <p class="cmd"><span class="prompt">$</span> npm test</p>
+                    <p class="out"><span class="ok">✔</span> 49 testes passando<span class="caret" aria-hidden="true"></span></p>
+                </div>
+            </div>
+        </div>
     </header>
 
     <main>
 
-        <section id="sobre" class="reveal">
-            <span class="badge">QUEM SOU EU</span>
-            <h2>Sobre mim</h2>
-            <p>
-                Curso Análise e Desenvolvimento de Sistemas (Uninter, EAD) e mantenho dois
-                projetos em uso real: o Clash City BR, sistema full-stack usado todo dia pela
-                comunidade de clãs que eu lidero, e o Concentração e Foco, um app Pomodoro que
-                uso pra estudar.
-            </p>
-            <p>
-                Uso IA como par de programação pra implementar mais rápido. As funcionalidades,
-                as decisões de produto e as escolhas técnicas são minhas, e eu testo tudo
-                usando os apps de verdade.
-            </p>
-        </section>
-
-        <section id="stack" class="reveal">
-            <span class="badge">FERRAMENTAS</span>
-            <h2>Stack</h2>
-
-            <p class="stack-group-label">Front-end &amp; Back-end</p>
-            <div class="grid">
-                <div><i class="stack-icon">◆</i>HTML5</div>
-                <div><i class="stack-icon">◆</i>CSS3</div>
-                <div><i class="stack-icon">◆</i>JavaScript</div>
-                <div><i class="stack-icon">◆</i>Node.js</div>
-                <div><i class="stack-icon">◆</i>Express</div>
-                <div><i class="stack-icon">◆</i>MongoDB</div>
-                <div><i class="stack-icon">◆</i>Prisma</div>
-                <div><i class="stack-icon">◆</i>PWA</div>
-                <div><i class="stack-icon">◆</i>Git</div>
-            </div>
-
-            <p class="stack-group-label stack-group-label-secondary">Também estudo</p>
-            <div class="grid grid-secondary">
-                <div><i class="stack-icon">◆</i>Python</div>
-            </div>
+        <!-- Números reais, sem enfeite: é o que diferencia de um portfólio só de estudo -->
+        <section class="facts reveal" aria-label="Destaques">
+            <div class="fact"><strong>24/7</strong><span>API rodando em VM Linux com PM2</span></div>
+            <div class="fact"><strong>15 min</strong><span>sincronização automática com a API da Supercell</span></div>
+            <div class="fact"><strong>49</strong><span>testes automatizados no back-end, com CI no GitHub</span></div>
+            <div class="fact"><strong>2</strong><span>apps em uso real, instaláveis e offline (PWA)</span></div>
         </section>
 
         <section id="projetos" class="reveal">
-            <span class="badge">PORTFÓLIO</span>
-            <h2>Projetos</h2>
+            <span class="label">// projetos</span>
+            <h2>Projetos em uso real</h2>
 
-            <div class="cards-grid">
-                <article class="card">
-                    <div class="card-glow"></div>
-                    <span class="card-tag card-tag-live">Em uso real</span>
+            <article class="project">
+                <div class="project-text">
+                    <span class="live">● em produção · uso diário</span>
                     <h3>Clash City BR</h3>
                     <p>
-                        App web full-stack (PWA) usado todo dia por uma comunidade de clãs de
-                        Clash of Clans. Sincroniza as guerras pela API da Supercell e transforma
-                        o histórico em rankings mensais, perfis de jogador e ferramentas de liga.
+                        App full-stack que sincroniza as guerras de uma comunidade de Clash of Clans
+                        e transforma o histórico em rankings mensais, perfis de jogador e ferramentas
+                        de liga. Eu lidero a comunidade e mantenho o sistema.
                     </p>
-                    <p class="card-stack">Node.js · Express · Prisma · MongoDB · JavaScript · PWA</p>
-                    <div class="card-links">
-                        <a class="card-link-main" href="clash-city-br.html">Estudo de caso →</a>
-                        <a href="https://clashcitybr.github.io/" target="_blank" rel="noopener">Demo</a>
-                        <a href="https://github.com/clashcitybr/clashcitybr.github.io" target="_blank" rel="noopener">Código e README</a>
+                    <ul class="tags" aria-label="Tecnologias">
+                        <li>Node.js</li><li>Express</li><li>Prisma</li><li>MongoDB</li><li>Web Push</li><li>PWA</li>
+                    </ul>
+                    <div class="project-links">
+                        <a class="btn" href="clash-city-br.html">Estudo de caso</a>
+                        <a class="btn secondary" href="https://clashcitybr.github.io/" target="_blank" rel="noopener">Demo <span aria-hidden="true">↗</span></a>
+                        <a class="btn secondary" href="https://github.com/clashcitybr/clashcitybr.github.io" target="_blank" rel="noopener">Código <span aria-hidden="true">↗</span></a>
                     </div>
-                </article>
+                </div>
+                <div class="project-visual">
+                    <img src="img/clash-city/home.webp" alt="Tela inicial do Clash City BR" width="600" height="1153" loading="lazy">
+                    <img src="img/clash-city/ranking.webp" alt="Ranking mensal de guerra" width="600" height="1150" loading="lazy">
+                    <img src="img/clash-city/profile.webp" alt="Perfil de jogador" width="600" height="1159" loading="lazy">
+                </div>
+            </article>
 
-                <article class="card">
-                    <div class="card-glow"></div>
-                    <span class="card-tag card-tag-live">Em uso real</span>
+            <article class="project project-orange">
+                <div class="project-text">
+                    <span class="live">● em uso · PWA offline</span>
                     <h3>Concentração e Foco</h3>
                     <p>
-                        Timer Pomodoro instalável (PWA) que funciona offline, com tarefa por
-                        sessão, estatísticas de foco e alarme gerado com Web Audio API. As regras
-                        do timer e das estatísticas têm testes automatizados.
+                        Timer Pomodoro instalável que funciona offline, com tarefa por sessão,
+                        estatísticas de foco, níveis e alarme gerado com Web Audio API. As regras
+                        do timer e das estatísticas têm testes automatizados rodando no GitHub Actions.
                     </p>
-                    <p class="card-stack">JavaScript · Service Worker · Web Audio API · node:test</p>
-                    <div class="card-links">
-                        <a href="https://carlosdanidev.github.io/pomodoro/" target="_blank" rel="noopener">Demo</a>
-                        <a href="https://github.com/CarlosdaniDev/pomodoro" target="_blank" rel="noopener">Código e README</a>
+                    <ul class="tags" aria-label="Tecnologias">
+                        <li>JavaScript</li><li>Service Worker</li><li>Web Audio API</li><li>node:test</li>
+                    </ul>
+                    <div class="project-links">
+                        <a class="btn" href="https://carlosdanidev.github.io/pomodoro/" target="_blank" rel="noopener">Demo <span aria-hidden="true">↗</span></a>
+                        <a class="btn secondary" href="https://github.com/CarlosdaniDev/pomodoro" target="_blank" rel="noopener">Código <span aria-hidden="true">↗</span></a>
                     </div>
-                </article>
+                </div>
+                <div class="project-visual">
+                    <img src="img/pomodoro-app.webp" alt="Tela do timer Pomodoro com o anel de progresso" width="600" height="1151" loading="lazy">
+                </div>
+            </article>
+        </section>
+
+        <section id="sobre" class="reveal">
+            <span class="label">// sobre</span>
+            <h2>Sobre mim</h2>
+            <div class="about">
+                <div class="about-text">
+                    <p>
+                        Curso Análise e Desenvolvimento de Sistemas (Uninter, EAD) e mantenho dois
+                        projetos em uso real. O Clash City BR nasceu de um problema da comunidade de
+                        clãs que eu lidero, e hoje roda 24 horas por dia com membros usando todo dia.
+                    </p>
+                    <p>
+                        Uso IA como par de programação pra implementar mais rápido. As funcionalidades,
+                        as decisões de produto e as escolhas técnicas são minhas, e eu testo tudo
+                        usando os apps de verdade.
+                    </p>
+                </div>
+                <ul class="about-list">
+                    <li><strong>Do problema ao deploy</strong><span>Entendo o que o usuário precisa, construo, publico e mantenho.</span></li>
+                    <li><strong>Código testado</strong><span>Regras de negócio separadas e cobertas por testes, com CI.</span></li>
+                    <li><strong>Feedback real</strong><span>Ouço quem usa todo dia e ajusto com base nisso.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="stack" class="reveal">
+            <span class="label">// stack</span>
+            <h2>Ferramentas que uso</h2>
+            <div class="stack">
+                <div class="stack-group">
+                    <h3>Front-end</h3>
+                    <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>PWA</li><li>Service Worker</li></ul>
+                </div>
+                <div class="stack-group">
+                    <h3>Back-end e dados</h3>
+                    <ul class="tags"><li>Node.js</li><li>Express</li><li>Prisma</li><li>MongoDB</li></ul>
+                </div>
+                <div class="stack-group">
+                    <h3>Ferramentas</h3>
+                    <ul class="tags"><li>Git</li><li>GitHub Actions</li><li>Linux + PM2</li><li>node:test</li></ul>
+                </div>
+                <div class="stack-group">
+                    <h3>Estudando</h3>
+                    <ul class="tags tags-dim"><li>Python</li></ul>
+                </div>
             </div>
         </section>
 
         <section id="contato" class="reveal">
-            <span class="badge">CONTATO</span>
-            <h2>Vamos conversar?</h2>
-            <p>
-                Me chama no LinkedIn ou no WhatsApp, ou baixe meu currículo.
-            </p>
-
-            <div class="buttons">
-                <a class="btn" href="https://linkedin.com/in/carlos-daniel-5b49b11b2" target="_blank" rel="noopener">LinkedIn</a>
-                <a class="btn secondary" href="https://wa.me/5531995312787" target="_blank" rel="noopener">WhatsApp</a>
-                <a class="btn secondary" href="curriculo-carlos-daniel.pdf" target="_blank" rel="noopener">Currículo (PDF)</a>
+            <div class="cta">
+                <span class="label">// contato</span>
+                <h2>Vamos conversar?</h2>
+                <p>Estou procurando minha primeira vaga como desenvolvedor, em regime remoto. Me chama no LinkedIn ou no WhatsApp, ou baixe meu currículo.</p>
+                <div class="buttons">
+                    <a class="btn" href="https://linkedin.com/in/carlos-daniel-5b49b11b2" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+                    <a class="btn secondary" href="https://wa.me/5531995312787" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
+                    <a class="btn secondary" href="curriculo-carlos-daniel.pdf" target="_blank" rel="noopener">Currículo (PDF)</a>
+                </div>
             </div>
         </section>
 

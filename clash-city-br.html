@@ -19,7 +19,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
@@ -31,7 +31,7 @@
     <div class="scroll-progress" id="progress" aria-hidden="true"></div>
 
     <nav>
-        <a href="index.html" class="logo">Carlos<span>.</span></a>
+        <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true">CD</span>Carlos Daniel</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
             <span></span><span></span><span></span>
         </button>
@@ -47,7 +47,7 @@
 
         <header class="case-hero">
             <a class="case-back" href="index.html#projetos">← Voltar ao portfólio</a>
-            <span class="badge">ESTUDO DE CASO</span>
+            <span class="label">// estudo de caso</span>
             <h1>Clash City BR</h1>
             <p class="case-lead">
                 App web full-stack, instalável como PWA, que acompanha o desempenho em guerra,
@@ -68,7 +68,7 @@
         </header>
 
         <section id="problema" class="reveal">
-            <span class="badge">CONTEXTO</span>
+            <span class="label">// contexto</span>
             <h2>O problema</h2>
             <p>
                 No Clash of Clans, cada guerra aparece separada dentro do jogo. Pra saber quem
@@ -100,7 +100,7 @@
         </section>
 
         <section id="funcionalidades" class="reveal">
-            <span class="badge">O QUE FAZ</span>
+            <span class="label">// o que faz</span>
             <h2>Funcionalidades</h2>
             <ul class="case-list">
                 <li><strong>Sincronização automática:</strong> um agendamento busca as guerras na API da Supercell a cada 15 minutos e grava cada ataque, sem duplicar.</li>
@@ -114,7 +114,7 @@
         </section>
 
         <section id="arquitetura" class="reveal">
-            <span class="badge">COMO FUNCIONA</span>
+            <span class="label">// como funciona</span>
             <h2>Arquitetura</h2>
 
             <div class="arch" role="img" aria-label="Membros usam o front-end estático no GitHub Pages, que chama a API REST em Node.js e Express. A API grava no MongoDB via Prisma, busca dados na API da Supercell por um proxy de IP fixo e envia avisos por WhatsApp e push.">
@@ -148,7 +148,7 @@
         </section>
 
         <section id="desafios" class="reveal">
-            <span class="badge">BASTIDORES</span>
+            <span class="label">// bastidores</span>
             <h2>Desafios técnicos</h2>
 
             <div class="case-cards">
@@ -172,7 +172,7 @@
         </section>
 
         <section id="aprendizados" class="reveal">
-            <span class="badge">RESULTADO</span>
+            <span class="label">// resultado</span>
             <h2>O que aprendi</h2>
             <p>
                 As melhores funcionalidades vieram de usar o app todo dia com o clã, não de uma lista
