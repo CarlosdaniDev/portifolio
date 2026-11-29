@@ -86,41 +86,7 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("show"));
 }
 
-// 4. Tilt 3D nos cards de projeto (só em dispositivos com mouse)
-if (window.matchMedia("(hover: hover)").matches) {
-    document.querySelectorAll(".card").forEach((card) => {
-        let tiltTicking = false;
-
-        card.addEventListener("mousemove", (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            if (!tiltTicking) {
-                requestAnimationFrame(() => {
-                    const rx = -(y - rect.height / 2) / 18;
-                    const ry = (x - rect.width / 2) / 18;
-                    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-8px)`;
-                    card.style.setProperty("--mouse-x", `${(x / rect.width) * 100}%`);
-                    card.style.setProperty("--mouse-y", `${(y / rect.height) * 100}%`);
-                    tiltTicking = false;
-                });
-                tiltTicking = true;
-            }
-        });
-
-        card.addEventListener("mouseleave", () => {
-            card.style.transition = "transform 0.5s cubic-bezier(0.23, 1, 0.32, 1)";
-            card.style.transform = "";
-        });
-
-        card.addEventListener("mouseenter", () => {
-            card.style.transition = "transform 0.1s ease-out";
-        });
-    });
-}
-
-// 5. Ano do rodapé
+// 4. Ano do rodapé
 const yearEl = document.getElementById("year");
 if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
