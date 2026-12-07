@@ -19,30 +19,18 @@ if (navToggle && navList) {
     });
 }
 
-// 2. Scroll: barra de progresso + fundo do nav + link ativo
-// Tudo consolidado em UM listener com rAF, em vez de três listeners
-// separados rodando a cada pixel de scroll.
-const progressBar = document.getElementById("progress");
-const nav = document.querySelector("nav");
+// 2. Scroll: fundo do nav + link ativo, num único listener com rAF
+const nav = document.querySelector(".nav");
 const sections = document.querySelectorAll("section[id]");
-const navLinks = document.querySelectorAll("nav ul li a");
+const navLinks = document.querySelectorAll("#nav-links a[href^='#']");
 
 let scrollTicking = false;
 
 function onScroll() {
-    // Barra de progresso
-    if (progressBar) {
-        const total = document.documentElement.scrollHeight - window.innerHeight;
-        const percent = total > 0 ? (window.scrollY / total) * 100 : 0;
-        progressBar.style.width = percent + "%";
-    }
-
-    // Fundo do nav ao rolar
     if (nav) {
-        nav.classList.toggle("scrolled", window.scrollY > 80);
+        nav.classList.toggle("scrolled", window.scrollY > 40);
     }
 
-    // Link ativo conforme a seção visível
     let current = "";
     sections.forEach((section) => {
         if (window.scrollY >= section.offsetTop - 150) {
@@ -50,7 +38,10 @@ function onScroll() {
         }
     });
     navLinks.forEach((link) => {
-        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+        const active = link.getAttribute("href") === "#" + current;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
     });
 }
 
@@ -64,29 +55,9 @@ window.addEventListener("scroll", () => {
     }
 }, { passive: true });
 
-onScroll(); // estado inicial correto sem esperar o primeiro scroll
+onScroll();
 
-// 3. Scroll reveal das seções (usa a classe .reveal/.show definida no CSS)
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if (!prefersReducedMotion && "IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("show");
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-} else {
-    // Prefers-reduced-motion ativo, ou navegador sem IntersectionObserver:
-    // mostra tudo direto, sem animação de revelar.
-    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("show"));
-}
-
-// 4. Ano do rodapé
+// 3. Ano do rodapé
 const yearEl = document.getElementById("year");
 if (yearEl) {
     yearEl.textContent = new Date().getFullYear();

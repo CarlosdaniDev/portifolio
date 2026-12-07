@@ -19,37 +19,37 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#F2F3EF">
 
     <link rel="stylesheet" href="style.css">
-    <script>document.documentElement.classList.add('js-ready');</script>
 </head>
 
 <body class="case-page">
 
-    <div class="scroll-progress" id="progress" aria-hidden="true"></div>
+    <a class="skip" href="#problema">Pular para o conteúdo</a>
 
-    <nav>
-        <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true">CD</span>Carlos Daniel</a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
-            <span></span><span></span><span></span>
-        </button>
-        <ul id="nav-links">
-            <li><a href="#problema">Problema</a></li>
-            <li><a href="#arquitetura">Arquitetura</a></li>
-            <li><a href="#desafios">Desafios</a></li>
-            <li><a href="index.html#projetos">Outros projetos</a></li>
-        </ul>
+    <nav class="nav" aria-label="Principal">
+        <div class="wrap nav-inner">
+            <a href="index.html" class="brand">Carlos Daniel</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
+                <span></span><span></span>
+            </button>
+            <ul id="nav-links">
+                <li><a href="#problema">Problema</a></li>
+                <li><a href="#arquitetura">Arquitetura</a></li>
+                <li><a href="#desafios">Desafios</a></li>
+                <li><a href="index.html#projetos">Outros projetos</a></li>
+            </ul>
+        </div>
     </nav>
 
     <main>
 
-        <header class="case-hero">
+        <header class="case-hero wrap">
             <a class="case-back" href="index.html#projetos">← Voltar ao portfólio</a>
-            <span class="label">// estudo de caso</span>
             <h1>Clash City BR</h1>
-            <p class="case-lead">
+            <p class="lead case-lead">
                 App web full-stack, instalável como PWA, que acompanha o desempenho em guerra,
                 os rankings e as escalações de liga de uma comunidade real de Clash of Clans.
                 Eu lidero essa comunidade e uso o sistema todos os dias com os membros.
@@ -58,17 +58,16 @@
             <ul class="case-facts">
                 <li><strong>Papel</strong><span>Produto, front-end, back-end e deploy</span></li>
                 <li><strong>Status</strong><span>Em produção, uso diário</span></li>
-                <li><strong>Stack</strong><span>Node.js · Express · Prisma · MongoDB · JavaScript · PWA</span></li>
+                <li><strong>Stack</strong><span>Node.js, Express, Prisma, MongoDB, JavaScript e PWA</span></li>
             </ul>
 
-            <div class="buttons">
+            <div class="actions">
                 <a class="btn" href="https://clashcitybr.github.io/" target="_blank" rel="noopener">Abrir o site</a>
-                <a class="btn secondary" href="https://github.com/clashcitybr/clashcitybr.github.io" target="_blank" rel="noopener">Código e README</a>
+                <a class="btn ghost" href="https://github.com/clashcitybr/clashcitybr.github.io" target="_blank" rel="noopener">Código e README</a>
             </div>
         </header>
 
-        <section id="problema" class="reveal">
-            <span class="label">// contexto</span>
+        <section class="wrap case-section" id="problema">
             <h2>O problema</h2>
             <p>
                 No Clash of Clans, cada guerra aparece separada dentro do jogo. Pra saber quem
@@ -82,7 +81,7 @@
             </p>
         </section>
 
-        <section class="reveal" aria-label="Telas do app">
+        <section class="wrap case-section" aria-label="Telas do app">
             <div class="case-shots">
                 <figure>
                     <img src="img/clash-city/home.webp" alt="Tela inicial com os clãs da família e o painel do membro" width="600" height="1153" loading="lazy">
@@ -99,8 +98,7 @@
             </div>
         </section>
 
-        <section id="funcionalidades" class="reveal">
-            <span class="label">// o que faz</span>
+        <section class="wrap case-section" id="funcionalidades">
             <h2>Funcionalidades</h2>
             <ul class="case-list">
                 <li><strong>Sincronização automática:</strong> um agendamento busca as guerras na API da Supercell a cada 15 minutos e grava cada ataque, sem duplicar.</li>
@@ -113,8 +111,7 @@
             </ul>
         </section>
 
-        <section id="arquitetura" class="reveal">
-            <span class="label">// como funciona</span>
+        <section class="wrap case-section" id="arquitetura">
             <h2>Arquitetura</h2>
 
             <div class="arch" role="img" aria-label="Membros usam o front-end estático no GitHub Pages, que chama a API REST em Node.js e Express. A API grava no MongoDB via Prisma, busca dados na API da Supercell por um proxy de IP fixo e envia avisos por WhatsApp e push.">
@@ -125,12 +122,12 @@
                 <div class="arch-arrow" aria-hidden="true"></div>
                 <div class="arch-node">
                     <strong>Front-end estático</strong>
-                    <span>HTML, CSS, JS · GitHub Pages</span>
+                    <span>HTML, CSS e JS no GitHub Pages</span>
                 </div>
                 <div class="arch-arrow" aria-hidden="true"><em>fetch / JSON</em></div>
                 <div class="arch-node arch-core">
                     <strong>API REST</strong>
-                    <span>Node.js + Express · VM Linux com PM2</span>
+                    <span>Node.js e Express numa VM Linux com PM2</span>
                 </div>
                 <div class="arch-arrow" aria-hidden="true"></div>
                 <div class="arch-services">
@@ -147,8 +144,7 @@
             </p>
         </section>
 
-        <section id="desafios" class="reveal">
-            <span class="label">// bastidores</span>
+        <section class="wrap case-section" id="desafios">
             <h2>Desafios técnicos</h2>
 
             <div class="case-cards">
@@ -171,8 +167,7 @@
             </div>
         </section>
 
-        <section id="aprendizados" class="reveal">
-            <span class="label">// resultado</span>
+        <section class="wrap case-section" id="aprendizados">
             <h2>O que aprendi</h2>
             <p>
                 As melhores funcionalidades vieram de usar o app todo dia com o clã, não de uma lista
@@ -186,19 +181,21 @@
                 do deploy e da manutenção.
             </p>
 
-            <div class="buttons">
+            <div class="actions">
                 <a class="btn" href="https://clashcitybr.github.io/" target="_blank" rel="noopener">Abrir o site</a>
-                <a class="btn secondary" href="index.html#projetos">Ver outros projetos</a>
+                <a class="btn ghost" href="index.html#projetos">Ver outros projetos</a>
             </div>
         </section>
 
     </main>
 
-    <footer>
-        <p>© <span id="year">2026</span> Carlos Daniel</p>
-        <div>
-            <a href="https://github.com/CarlosdaniDev" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://linkedin.com/in/carlos-daniel-5b49b11b2" target="_blank" rel="noopener">LinkedIn</a>
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <p>© <span id="year">2026</span> Carlos Daniel</p>
+            <div>
+                <a href="https://github.com/CarlosdaniDev" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://linkedin.com/in/carlos-daniel-5b49b11b2" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
         </div>
     </footer>
 
