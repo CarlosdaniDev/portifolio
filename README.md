@@ -18,7 +18,7 @@ Personal portfolio of Carlos Daniel, front-end and full-stack developer and Syst
 
 ## Design notes
 
-- **Editorial direction:** cool paper background, large Instrument Serif headings with Hanken Grotesk for text, and a black-and-white portrait. Clash City BR is the featured project, with the other three in a grid below.
+- **Editorial direction:** cool paper background, large Instrument Serif headings with Hanken Grotesk for text, and a color portrait. Clash City BR is the featured project, with the other three in a grid below.
 - **Two-column sections:** each section puts its title on the left and the content on the right, with thin rules aligned to the text column.
 - **One deliberate animation:** only the hero fades in on load; there are no scroll-triggered effects. With `prefers-reduced-motion` on, nothing animates.
 - **Accessible:** skip link, visible keyboard focus, mobile menu with `aria-expanded` that closes with `Esc`, and text contrast above WCAG AA.
