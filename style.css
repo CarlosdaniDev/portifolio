@@ -573,8 +573,18 @@ html.js-ready .reveal.show {
         var(--bg-alt);
 }
 
+.project-ruby .project-visual {
+    background:
+        radial-gradient(80% 70% at 50% 100%, rgba(200, 16, 46, 0.3), transparent 70%),
+        var(--bg-alt);
+}
+
 .live.demo {
     color: #d4a85a;
+}
+
+.project-ruby .live.demo {
+    color: #f2c14e;
 }
 
 .project-visual img {
