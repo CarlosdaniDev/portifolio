@@ -387,21 +387,32 @@ h3 {
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    gap: 18px;
-    height: 560px;
-    padding: 56px 40px 0;
+    gap: 16px;
+    padding: 56px 36px 0;
     overflow: hidden;
     border-radius: 6px;
     background: var(--clash);
 }
 
-.feature-visual img {
+.feature-visual .screen {
+    display: block;
     width: 30%;
+    height: auto;
+    aspect-ratio: 360 / 694;
+    object-fit: cover;
+    object-position: top;
     border-radius: 14px 14px 0 0;
+    background: #2c1b5a;
 }
 
-.feature-visual img:nth-child(2) {
+/* A tela do meio sobe um pouco para o grupo não ficar reto */
+.feature-visual .screen:nth-child(2) {
     width: 34%;
+    margin-bottom: 0;
+}
+
+.feature-visual .screen:not(:nth-child(2)) {
+    margin-bottom: -40px;
 }
 
 .more-title {
@@ -983,7 +994,6 @@ h3 {
     }
 
     .feature-visual {
-        height: 380px;
         padding: 32px 16px 0;
         gap: 10px;
         margin: 0 calc(-1 * var(--gutter));

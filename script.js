@@ -57,7 +57,30 @@ window.addEventListener("scroll", () => {
 
 onScroll();
 
-// 3. Ano do rodapé
+// 3. Vídeos do Clash City BR: tocam só quando estão visíveis e nunca
+//    para quem pediu menos movimento (aí fica o primeiro quadro, o poster).
+const screens = document.querySelectorAll("video.screen");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (screens.length && "IntersectionObserver" in window) {
+    const screenObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            const video = entry.target;
+            if (entry.isIntersecting && !reduceMotion.matches) {
+                video.play().catch(() => {});
+            } else {
+                video.pause();
+            }
+        });
+    }, { threshold: 0.25 });
+
+    screens.forEach((video) => screenObserver.observe(video));
+    reduceMotion.addEventListener("change", () => {
+        if (reduceMotion.matches) screens.forEach((video) => video.pause());
+    });
+}
+
+// 4. Ano do rodapé
 const yearEl = document.getElementById("year");
 if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
