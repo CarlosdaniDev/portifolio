@@ -8,7 +8,7 @@ Personal portfolio of Carlos Daniel, front-end and full-stack developer and Syst
 
 - **[Clash City BR](https://github.com/clashcitybr/clashcitybr.github.io)** ([case study page](https://carlosdanidev.github.io/portifolio/clash-city-br.html)): full-stack web app (PWA) used daily by a Clash of Clans community. Node.js, Express, Prisma, MongoDB and the Supercell API.
 - **[Concentração e Foco](https://github.com/CarlosdaniDev/pomodoro):** installable Pomodoro timer that works offline, with focus stats and automated tests.
-- **[Brasa Nobre](https://github.com/CarlosdaniDev/brasa-nobre)** ([live](https://carlosdanidev.github.io/brasa-nobre/)): burger restaurant site in Angular with a saved cart and WhatsApp checkout.
+- **[Brasa Nobre](https://github.com/CarlosdaniDev/brasa-nobre)** ([live](https://carlosdanidev.github.io/brasa-nobre/)): burger restaurant site in Angular: a page per item (Router, lazy loading), burger customization with paid add-ons, address lookup by CEP (ViaCEP API with HttpClient + RxJS), saved cart, WhatsApp checkout and 34 automated tests.
 - **[Aurora Panettoneria](https://github.com/CarlosdaniDev/aurora-panettoneria)** ([live](https://carlosdanidev.github.io/aurora-panettoneria/)): Christmas store in React with a 3D box that opens on scroll (Three.js + GSAP), a gift kit builder and WhatsApp checkout.
 
 ## Tech
