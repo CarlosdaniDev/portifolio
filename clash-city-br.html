@@ -103,10 +103,11 @@
             <ul class="case-list">
                 <li><strong>Sincronização automática:</strong> um agendamento busca as guerras na API da Supercell a cada 15 minutos e grava cada ataque, sem duplicar.</li>
                 <li><strong>Ranking mensal:</strong> ordena primeiro por participação e depois por estrelas e destruição, pra uma guerra de sorte não colocar ninguém no topo.</li>
-                <li><strong>Histórico de temporadas:</strong> cada mês é arquivado, com seletor de temporada e Hall da Fama.</li>
+                <li><strong>Histórico de temporadas:</strong> cada mês é arquivado, com seletor de temporada e Hall da Fama. Fechar um mês de novo cria uma versão nova em vez de apagar a anterior.</li>
+                <li><strong>Retrospectiva do mês:</strong> pódio, quem fez mais ataques de 3 estrelas, a "Muralha" (melhor na defesa) e a maior sequência de 3 estrelas. Vai uma vez por mês pro grupo do WhatsApp e também fica numa rota da API.</li>
                 <li><strong>Perfis de jogador:</strong> dados ao vivo da Supercell e gráficos de desempenho por temporada (Chart.js).</li>
                 <li><strong>Área da liga (CWL):</strong> painel de admin pra montar as escalações da família e de um clã parceiro.</li>
-                <li><strong>Avisos:</strong> notificações push no navegador e alertas automáticos no grupo do WhatsApp.</li>
+                <li><strong>Avisos:</strong> notificações push no navegador e alertas no grupo do WhatsApp quando a guerra é declarada e quando termina, com o placar no aviso de 2 horas antes do fim e alertas de liga pra todos os clãs.</li>
                 <li><strong>App instalável:</strong> PWA e app Android (Trusted Web Activity) em teste fechado na Google Play.</li>
             </ul>
         </section>
@@ -140,7 +141,17 @@
             <p>
                 O projeto está dividido em quatro repositórios: a página inicial, o app principal
                 (rankings, perfis, histórico), a área da liga e a API. Rotas de escrita passam por
-                um middleware do Express que confere uma chave secreta guardada em variável de ambiente.
+                um middleware do Express que confere a chave do admin.
+            </p>
+            <p>
+                Cada admin tem a própria chave, então dá pra tirar o acesso de uma pessoa sem trocar a
+                de todo mundo. Toda alteração feita por um admin (e toda tentativa com chave errada) fica
+                registrada num log, e a API só aceita chamadas vindas do site do app.
+            </p>
+            <p>
+                As regras de negócio ficam separadas do servidor e têm 83 testes automatizados que rodam
+                no GitHub Actions a cada mudança. Pra mexer sem risco, criei um ambiente local com
+                MongoDB no Docker e uma guerra de exemplo, sem tocar nos dados reais.
             </p>
         </section>
 
@@ -163,6 +174,14 @@
                 <article>
                     <h3>Do meu PC pra produção</h3>
                     <p>O back-end rodava no meu computador. Migrei pra uma VM Linux gerenciada com PM2, e o site passou a funcionar 24 horas por dia.</p>
+                </article>
+                <article>
+                    <h3>Um mês que podia sumir</h3>
+                    <p>Rodar o fechamento da temporada duas vezes podia trocar um mês inteiro por um ranking vazio. Agora cada fechamento vira uma versão nova, os membros são copiados antes de zerar a tabela, e um mês sem guerras registradas é recusado.</p>
+                </article>
+                <article>
+                    <h3>Servidor diferente do GitHub</h3>
+                    <p>Algumas melhorias dos avisos de WhatsApp tinham sido feitas direto na VM e não estavam no repositório. Trouxe esse código pro GitHub, então um deploy novo não perde mais nada.</p>
                 </article>
             </div>
         </section>
